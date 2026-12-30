@@ -1,3 +1,5 @@
+![logo](https://raw.githubusercontent.com/dzh0ni/IPTV-Adapter-Conversion/refs/heads/master/Imagenes/IPTV-Adapter-Conversion.png)
+
 # IPTV Adapter Conversion
 
  Herramienta web para **limpiar, normalizar y convertir lotes de URLs IPTV** directamente en el navegador.
@@ -83,7 +85,7 @@
  Simplemente abre:
 
 ```
-index.html
+IPTV_Adapter_Conversion.html
 ```
 
  en un navegador moderno.
@@ -353,7 +355,7 @@ Escape
 ```
 iptv-adapter-conversion/
 │
-├── index.html
+├── IPTV_Adapter_Conversion.html
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -362,7 +364,7 @@ iptv-adapter-conversion/
  Actualmente la aplicación puede mantenerse completamente dentro de:
 
 ```
-index.html
+IPTV_Adapter_Conversion.html
 ```
 
  El HTML contiene:
@@ -547,7 +549,7 @@ JavaScript
  Esto permite modificar el proyecto directamente desde:
 
 ```
-index.html
+IPTV_Adapter_Conversion.html
 ```
 
 ---
