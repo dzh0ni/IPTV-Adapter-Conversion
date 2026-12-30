@@ -57,6 +57,9 @@
 
       --info: #0ea5e9;
 
+      --http: #38bdf8;
+      --https: #a78bfa;
+
       --radius-sm: 7px;
       --radius: 10px;
       --radius-lg: 14px;
@@ -679,7 +682,7 @@
 
       color: #a7b0ba;
 
-      font-size: .68rem;
+      font-size: .62rem;
       line-height: 1.65;
     }
 
@@ -766,7 +769,7 @@
     .toolbar input {
       width: 100%;
 
-      padding: 11px 12px;
+      padding: 9px 9px;
 
       outline: none;
 
@@ -780,7 +783,13 @@
 
       transition:
         border-color .2s ease,
-        box-shadow .2s ease;
+        box-shadow .2s ease,
+        background .2s ease;
+    }
+
+    select:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
     }
 
     select:focus,
@@ -982,11 +991,19 @@
       grid-template-columns:
         minmax(0, 2fr)
         minmax(130px, 1fr)
-        minmax(130px, 1fr);
+        minmax(120px, 0.75fr)
+        minmax(120px, 0.75fr);
 
       gap: 9px;
 
       margin: 20px 0 12px;
+    }
+
+    /* PROTOCOLO utiliza el mismo componente visual
+       que los demás selectores de la barra. */
+
+    .toolbar > select {
+      min-width: 0;
     }
 
     .search {
@@ -1078,7 +1095,10 @@
 
     table {
       width: 100%;
-      min-width: 950px;
+
+      min-width: 0;
+
+      table-layout: fixed;
 
       border-collapse: collapse;
     }
@@ -1088,32 +1108,35 @@
     }
 
     th {
-      padding: 12px;
+      padding: 8px 6px;
 
       color: var(--text-muted);
 
       border-bottom: 1px solid var(--border);
 
-      font-size: .58rem;
+      font-size: .55rem;
       font-weight: 700;
 
-      letter-spacing: .7px;
+      letter-spacing: .5px;
       text-align: left;
 
       white-space: nowrap;
     }
 
     td {
-      padding: 11px 12px;
+      padding: 7px 6px;
 
       color: var(--text-soft);
 
       border-bottom:
         1px solid rgba(48, 54, 61, .55);
 
-      font-size: .67rem;
+      font-size: .62rem;
 
       white-space: nowrap;
+
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     tbody tr {
@@ -1124,6 +1147,11 @@
     tbody tr:hover td {
       background:
         rgba(59, 130, 246, .035);
+    }
+
+    /* Separador visual discreto entre grupos de servidores distintos. */
+    tbody tr.host-group-start td {
+      border-top: 2px solid rgba(59, 130, 246, .22);
     }
 
     tbody tr:last-child td {
@@ -1139,6 +1167,34 @@
       cursor: pointer;
     }
 
+    .server-cell {
+      min-width: 0;
+      max-width: 100%;
+
+      overflow: hidden;
+    }
+
+    .protocol-host {
+      display: block;
+
+      min-width: 0;
+      max-width: 100%;
+
+      overflow: hidden;
+
+      color: var(--text-soft);
+
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-one {
+      width: 30px;
+      min-width: 30px;
+
+      padding: 5px 6px;
+    }
+
 
     /* =========================================================
        17. BADGES
@@ -1147,15 +1203,19 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
 
-      padding: 4px 8px;
+      max-width: 100%;
+
+      padding: 3px 6px;
 
       border: 1px solid;
       border-radius: 20px;
 
-      font-size: .55rem;
+      font-size: .5rem;
       font-weight: 700;
+
+      white-space: nowrap;
     }
 
     .badge.ts {
@@ -1176,26 +1236,6 @@
 
       border-color:
         rgba(239, 68, 68, .2);
-    }
-
-    .badge.converted {
-      color: #60a5fa;
-
-      background:
-        rgba(59, 130, 246, .07);
-
-      border-color:
-        rgba(59, 130, 246, .2);
-    }
-
-    .badge.kept {
-      color: #fbbf24;
-
-      background:
-        rgba(245, 158, 11, .07);
-
-      border-color:
-        rgba(245, 158, 11, .2);
     }
 
 
@@ -1253,8 +1293,35 @@
 
 
     /* =========================================================
-       20. RESULT ACTIONS
+       20. GLOBAL OPTIONS / RESULT ACTIONS
     ========================================================= */
+
+    .global-options-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+
+      margin-top: 18px;
+      margin-bottom: -4px;
+
+      color: var(--text-muted);
+
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .global-options-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    .global-options-label i {
+      color: var(--accent);
+    }
 
     .result-actions {
       display: flex;
@@ -1516,6 +1583,19 @@
        25. RESPONSIVE
     ========================================================= */
 
+    .smarters-card { padding:20px; }
+    .smarters-settings { display:grid; grid-template-columns:minmax(180px,1fr) auto; gap:9px 12px; align-items:end; }
+    .smarters-settings label { grid-column:1 / -1; color:#344054; font-size:11px; font-weight:800; }
+    .smarters-settings input { width:100%; min-height:42px; padding:10px 12px; color:#172033; background:#f8fafc; border:1px solid #d7deea; border-radius:9px; font:inherit; font-size:12px; }
+    .smarters-settings input:focus { outline:2px solid rgba(99,102,241,.2); border-color:#6366f1; }
+    .smarters-summary { margin:14px 0; padding:10px 12px; color:#334155; background:#eef2ff; border:1px solid #dbe4ff; border-radius:9px; font-size:11px; line-height:1.6; }
+    .smarters-output-label { display:block; margin:10px 0 7px; color:#344054; font-size:11px; font-weight:800; }
+    .smarters-output { width:100%; min-height:240px; padding:13px; resize:vertical; color:#172033; background:#f8fafc; border:1px solid #d7deea; border-radius:10px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11px; line-height:1.75; white-space:pre; overflow:auto; }
+    .smarters-actions { margin-top:12px; }
+    .smarters-note { display:flex; gap:8px; align-items:flex-start; margin:14px 0 0; color:#475569; font-size:10px; line-height:1.7; }
+    .smarters-note i { margin-top:2px; color:#4f46e5; }
+    @media (max-width: 600px) { .smarters-settings { grid-template-columns:1fr; } .smarters-settings label { grid-column:auto; } .smarters-settings .btn { width:100%; justify-content:center; } .smarters-output { min-height:200px; } }
+
     @media (max-width: 1100px) {
       .app-container {
         grid-template-columns:
@@ -1625,7 +1705,608 @@
         font-size: .58rem;
       }
     }
-  </style>
+  
+    /* =========================================================
+       26. THEME UPDATE — ADMIN CLARO + GLASS SUTIL
+       Solo estilos visuales; no modifica HTML ni JavaScript.
+    ========================================================= */
+
+    :root {
+      --bg: #f3f5fb;
+      --bg-deep: #eef2f9;
+      --surface: rgba(255, 255, 255, .88);
+      --surface-soft: rgba(248, 250, 253, .94);
+      --surface-hover: #eef2ff;
+      --border: #e3e8f1;
+      --border-soft: rgba(218, 225, 237, .85);
+      --border-hover: #c8d2e3;
+      --text: #172033;
+      --text-soft: #465166;
+      --text-muted: #7d879a;
+      --text-dim: #9aa4b5;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-dark: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, .22);
+      --success: #10b981;
+      --success-dark: #059669;
+      --danger: #ef4444;
+      --danger-dark: #dc2626;
+      --warning: #f59e0b;
+      --warning-dark: #d97706;
+      --info: #3b82f6;
+      --http: #0284c7;
+      --https: #7c3aed;
+      --radius-sm: 7px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 4px 14px rgba(31, 41, 55, .045);
+      --shadow: 0 8px 24px rgba(31, 41, 55, .055);
+      --shadow-lg: 0 24px 70px rgba(31, 41, 55, .2);
+    }
+
+    html { background: var(--bg); }
+
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(99, 102, 241, .09), transparent 30%),
+        radial-gradient(circle at 100% 85%, rgba(59, 130, 246, .065), transparent 28%),
+        linear-gradient(135deg, #f7f8fc 0%, #eef2f9 100%);
+    }
+
+    ::-webkit-scrollbar-track { background: #edf0f6; }
+    ::-webkit-scrollbar-thumb { background: #cbd3e1; }
+    ::-webkit-scrollbar-thumb:hover { background: #aeb9cc; }
+    ::selection { color: #312e81; background: rgba(129, 140, 248, .24); }
+
+    .app-container {
+      width: min(1700px, 100%);
+      height: auto;
+      min-height: 100vh;
+      overflow: visible;
+      background: rgba(255, 255, 255, .34);
+      border-left: 1px solid rgba(218, 225, 237, .7);
+      border-right: 1px solid rgba(218, 225, 237, .7);
+      box-shadow: 0 0 70px rgba(45, 55, 80, .045);
+    }
+
+    header {
+      position: relative;
+      background: rgba(255, 255, 255, .82);
+      border-bottom: 1px solid rgba(223, 228, 239, .9);
+      box-shadow: 0 4px 18px rgba(31, 41, 55, .035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .brand-icon {
+      color: #fff;
+      background: linear-gradient(135deg, #818cf8, #4f46e5);
+      border-color: transparent;
+      filter: drop-shadow(0 5px 12px rgba(99, 102, 241, .24));
+      box-shadow: 0 7px 18px rgba(99, 102, 241, .22);
+    }
+    .brand-icon:hover { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .brand h1 { color: #172033; }
+    .brand h1 span { color: #5b5fe9; }
+    .brand-subtitle { color: #8993a5; }
+
+    aside {
+      gap: 26px;
+      color: #fff;
+      background: linear-gradient(180deg, #171d2c 0%, #111827 100%);
+      border-right: 1px solid rgba(17, 24, 39, .12);
+      box-shadow: 5px 0 22px rgba(17, 24, 39, .055);
+    }
+    .sidebar-section h3 { color: #a5b4fc; }
+    .sidebar-section h3.success { color: #6ee7b7; }
+    .sidebar-description { color: #b0bacb; }
+    .sidebar-info {
+      color: #d2d9e6;
+      background: rgba(129, 140, 248, .09);
+      border-color: rgba(165, 180, 252, .17);
+      border-radius: 10px;
+    }
+    .sidebar-info i { color: #93c5fd; }
+    .source-code { color: #aeb8c9; }
+
+    main {
+      min-height: calc(100vh - 72px);
+      overflow: visible;
+      padding: 25px;
+      background: rgba(246, 248, 252, .52);
+    }
+
+    .stats-grid { gap: 14px; margin-bottom: 20px; }
+    .stat-card {
+      padding: 17px 12px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(225, 231, 241, .95);
+      border-radius: 13px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .035);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .stat-card:hover {
+      border-color: #cfd6f7;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(67, 56, 202, .075);
+    }
+    .stat-card::after { background: #6366f1; opacity: .08; }
+    .stat-card .value { color: #5558df; }
+    .stat-card .label { color: #7d879a; }
+    .stat-green .value { color: #059669; }
+    .stat-yellow .value { color: #d97706; }
+    .stat-red .value { color: #dc2626; }
+
+    .card {
+      background: rgba(255, 255, 255, .84);
+      border-color: rgba(225, 231, 241, .96);
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(31, 41, 55, .04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card:hover { border-color: #d4daf0; }
+    .section-heading h2 { color: #202a3d; }
+    .section-heading-left i { color: #6366f1; }
+    .section-heading small { color: #8791a3; }
+
+    textarea {
+      color: #344054;
+      background: rgba(249, 250, 253, .96);
+      border-color: #dfe5ef;
+      border-radius: 10px;
+      box-shadow: inset 0 1px 2px rgba(31, 41, 55, .025);
+    }
+    textarea:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, .11), 0 5px 18px rgba(99, 102, 241, .06);
+    }
+    textarea::placeholder { color: #9aa4b5; }
+    .textarea-actions { border-top-color: #e7ebf3; }
+    .textarea-actions::before {
+      background: linear-gradient(90deg, #6366f1, transparent);
+      box-shadow: 0 0 10px rgba(99, 102, 241, .18);
+    }
+
+    .format-card {
+      background: rgba(255, 255, 255, .78);
+      border-color: #e2e7f0;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(31, 41, 55, .025);
+    }
+    .format-card:hover { border-color: #cfd6f7; }
+    .format-title.ts { color: #059669; }
+    .format-title.hls { color: #dc2626; }
+    .format-card p { color: #667085; }
+    .format-card code {
+      color: #4f46e5;
+      background: #f1f2ff;
+      border-color: #e0e3ff;
+    }
+    .format-tip {
+      color: #667085;
+      background: rgba(248, 250, 253, .9);
+      border-color: #e8ecf4;
+    }
+
+    .field label { color: #697589; }
+    .field label i { color: #6366f1; }
+    select,
+    .toolbar input {
+      color: #344054;
+      background: rgba(255, 255, 255, .92);
+      border-color: #dfe5ef;
+      border-radius: 9px;
+      box-shadow: 0 1px 2px rgba(31, 41, 55, .02);
+    }
+    select:hover { background: #fff; border-color: #c6cdef; }
+    select:focus,
+    .toolbar input:focus {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, .10);
+    }
+    select option { color: #172033; background: #fff; }
+
+    .btn {
+      color: #475166;
+      background: rgba(255, 255, 255, .92);
+      border-color: #dfe5ef;
+      border-radius: 9px;
+      box-shadow: 0 2px 5px rgba(31, 41, 55, .025);
+    }
+    .btn i { color: currentColor; }
+    .btn::before { display: none; }
+    .btn:hover {
+      color: #4338ca;
+      background: #f6f7ff;
+      border-color: #c7cdf5;
+      box-shadow: 0 5px 13px rgba(79, 70, 229, .08);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: #5b5fe9;
+      box-shadow: 0 5px 13px rgba(79, 70, 229, .19);
+    }
+    .btn-primary i,
+    .btn-success i,
+    .btn-danger i,
+    .btn-warning i { color: #fff; }
+    .btn-primary:hover {
+      color: #fff;
+      background: linear-gradient(135deg, #7377f5, #5145d8);
+      border-color: #777bf4;
+      box-shadow: 0 7px 18px rgba(79, 70, 229, .23);
+    }
+    .btn-success {
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, .12);
+    }
+    .btn-success:hover { color: #fff; background: linear-gradient(135deg, #059669, #047857); }
+    .btn-danger {
+      color: #fff;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #ef4444;
+    }
+    .btn-danger:hover { color: #fff; background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    .btn-warning { color: #fff; background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .btn-warning:hover { color: #fff; background: linear-gradient(135deg, #d97706, #b45309); }
+
+    .toolbar { margin-top: 20px; margin-bottom: 13px; gap: 10px; }
+    .search > i { color: #8791a3; }
+    .search-clear { color: #7d879a; }
+    .search-clear:hover {
+      color: #dc2626;
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .table-container {
+      background: rgba(255, 255, 255, .9);
+      border-color: #e0e6f0;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, .035);
+    }
+    thead { background: #f7f8fc; }
+    th {
+      color: #7a8497;
+      background: #f7f8fc;
+      border-bottom-color: #e3e8f1;
+    }
+    td {
+      color: #465166;
+      border-bottom-color: #edf0f5;
+    }
+    tbody tr:hover td { background: rgba(99, 102, 241, .045); }
+    tbody tr.host-group-start td { border-top: 2px solid rgba(99, 102, 241, .22); }
+    .checkbox { accent-color: #6366f1; }
+    .protocol-host { color: #364152; }
+    .copy-one {
+      color: #4f46e5;
+      background: #f3f4ff;
+      border-color: #e0e3ff;
+    }
+    .copy-one i { color: #4f46e5; }
+    .copy-one:hover { background: #e8eaff; }
+    .badge.ts {
+      color: #047857;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .badge.hls {
+      color: #b91c1c;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .table-footer { color: #7d879a; border-top-color: #e7ebf3; }
+
+    .empty { color: #8b95a7; }
+    .empty i { color: #cbd3e1; }
+    .global-options-label { color: #778196; }
+    .global-options-label::after { background: #dfe5ef; }
+    .global-options-label i { color: #6366f1; }
+    .notice {
+      color: #697589;
+      background: rgba(239, 242, 255, .76);
+      border-color: rgba(165, 180, 252, .35);
+      border-radius: 10px;
+    }
+    .notice i { color: #6366f1; }
+
+    .modal {
+      background: rgba(24, 32, 50, .42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .modal-box {
+      color: #172033;
+      background: rgba(255, 255, 255, .96);
+      border-color: #e1e7f0;
+      box-shadow: 0 24px 70px rgba(31, 41, 55, .22);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .modal-header,
+    .modal-footer { border-color: #e5e9f1; }
+    .modal-title { color: #5558df; }
+    .close { color: #dc2626; background: #fff1f2; border-color: #fecdd3; }
+    .close:hover { background: #ffe4e6; border-color: #fda4af; }
+    .txt-viewer {
+      color: #047857;
+      background: #f8fafc;
+      border-color: #e1e7f0;
+    }
+    .toast {
+      color: #273247;
+      background: rgba(255, 255, 255, .96);
+      border-color: #e1e7f0;
+      box-shadow: 0 12px 32px rgba(31, 41, 55, .16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .footer { color: #8b95a7; }
+    .footer span { color: #c4ccda; }
+
+    @media (max-width: 1100px) {
+      main { padding: 20px; }
+    }
+    @media (max-width: 800px) {
+      .app-container { background: transparent; border: 0; box-shadow: none; }
+      header { background: rgba(255, 255, 255, .9); }
+      main { min-height: auto; padding: 16px; }
+      aside { display: none; }
+    }
+    @media (max-width: 600px) {
+      .card { padding: 14px; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 14px 10px; }
+      .toolbar { gap: 8px; }
+      .table-container { border-radius: 10px; }
+    }
+
+  
+
+    /* =========================================================
+       27. DASHBOARD MODERNO — GLASS / ADMIN LAYOUT
+       El panel lateral y la barra superior permanecen fijos; solo main se desplaza.
+    ========================================================= */
+    :root {
+      --sidebar-width: 248px;
+      --topbar-height: 74px;
+      --dashboard-ink: #172033;
+      --dashboard-muted: #7d879a;
+      --glass-border: rgba(226, 232, 243, .9);
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+    body { height: 100vh; min-height: 100vh; overflow: hidden; }
+    .app-container {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      grid-template-rows: var(--topbar-height) minmax(0, 1fr);
+      width: 100%; height: 100vh; min-height: 0; max-width: 1800px;
+      overflow: hidden; margin: 0 auto; border: 0;
+      background: rgba(246, 248, 253, .62);
+      box-shadow: 0 0 70px rgba(45, 55, 80, .055);
+    }
+    .app-container > header {
+      grid-column: 2; grid-row: 1; min-width: 0; height: var(--topbar-height);
+      position: relative; z-index: 30; padding: 0 28px;
+      background: rgba(255, 255, 255, .82); border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 18px rgba(31, 41, 55, .035);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .app-container > aside {
+      grid-column: 1; grid-row: 1 / 3; min-height: 0; height: 100vh;
+      display: flex; flex-direction: column; gap: 0; overflow-y: auto;
+      padding: 22px 14px 18px; background: linear-gradient(180deg, #1b2234 0%, #121827 100%);
+      border-right: 1px solid rgba(17, 24, 39, .12); box-shadow: 5px 0 24px rgba(17, 24, 39, .06);
+    }
+    .app-container > main {
+      grid-column: 2; grid-row: 2; min-width: 0; min-height: 0; height: 100%;
+      overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+      padding: 26px clamp(18px, 2.5vw, 38px) 28px;
+      background: transparent; scroll-behavior: smooth;
+    }
+    .sidebar-brand { display:flex; align-items:center; gap:11px; padding: 1px 10px 24px; }
+    .sidebar-brand-icon { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; color:#fff; font-size:16px; border-radius:11px; background:linear-gradient(135deg,#818cf8,#4f46e5); box-shadow:0 7px 18px rgba(99,102,241,.28); }
+    .sidebar-brand-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .sidebar-brand-copy strong { color:#fff; font-size:13px; letter-spacing:-.2px; }
+    .sidebar-brand-copy span { color:#8f9bb2; font-size:8px; font-weight:700; letter-spacing:1.25px; }
+    .sidebar-nav-label { padding: 0 11px 10px; color:#6f7b92; font-size:9px; font-weight:800; letter-spacing:1.25px; }
+    .dashboard-nav { display:flex; flex-direction:column; gap:4px; }
+    .dashboard-nav-link { display:flex; align-items:center; gap:12px; min-height:42px; padding:0 12px; color:#aab4c7; text-decoration:none; font-size:11px; font-weight:600; border-radius:9px; border:1px solid transparent; transition:background .2s,color .2s,transform .2s; }
+    .dashboard-nav-link i { width:17px; text-align:center; font-size:13px; color:#8c98b0; }
+    .dashboard-nav-link:hover { color:#fff; background:rgba(255,255,255,.065); }
+    .dashboard-nav-link.active { color:#fff; background:linear-gradient(100deg,rgba(99,102,241,.98),rgba(79,70,229,.88)); box-shadow:0 6px 15px rgba(79,70,229,.2); }
+    .dashboard-nav-link.active i { color:#fff; }
+    .sidebar-divider { height:1px; margin:20px 8px; background:rgba(255,255,255,.09); }
+    .app-container aside .sidebar-section { padding:0 10px; margin-bottom:20px; }
+    .app-container aside .sidebar-section h3 { font-size:10px; letter-spacing:.55px; }
+    .app-container aside .sidebar-description { font-size:10px; line-height:1.7; }
+    .app-container aside .sidebar-info { font-size:9px; line-height:1.65; padding:10px; }
+    .app-container aside .source-code { font-size:9px; line-height:1.8; }
+    .brand { gap:12px; }
+    .brand h1 { font-size:15px; letter-spacing:-.35px; }
+    .brand-subtitle { margin-top:3px; font-size:9px; letter-spacing:.55px; }
+    .topbar-meta { display:flex; align-items:center; gap:14px; margin-left:auto; margin-right:18px; color:#7d879a; }
+    .local-status { display:inline-flex; align-items:center; gap:7px; color:#475166; font-size:9px; font-weight:800; letter-spacing:.65px; white-space:nowrap; }
+    .local-status-dot { width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,.1); }
+    .topbar-divider { width:1px; height:23px; background:#e2e7f0; }
+    .topbar-caption { display:inline-flex; align-items:center; gap:6px; color:#8993a5; font-size:10px; white-space:nowrap; }
+    .topbar-caption i { color:#6366f1; }
+    .dashboard-heading { display:flex; justify-content:space-between; align-items:center; gap:20px; margin:0 0 23px; padding:2px 0 4px; }
+    .eyebrow { display:flex; align-items:center; gap:7px; margin-bottom:8px; color:#6366f1; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+    .dashboard-heading h2 { margin:0; color:#172033; font-size:clamp(22px,2.1vw,29px); line-height:1.2; letter-spacing:-1px; }
+    .dashboard-heading h2 span { color:#6366f1; }
+    .dashboard-heading p { margin:7px 0 0; color:#7d879a; font-size:11px; line-height:1.6; }
+    .dashboard-heading-chip { display:flex; align-items:center; gap:8px; flex-shrink:0; padding:9px 13px; color:#4f46e5; background:rgba(255,255,255,.72); border:1px solid #e0e5f4; border-radius:10px; box-shadow:0 3px 12px rgba(31,41,55,.025); font-size:10px; font-weight:700; }
+    .dashboard-section { margin-top:23px; scroll-margin-top:18px; }
+    .dashboard-section-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 13px; }
+    .dashboard-section-heading h2 { margin:4px 0 0; color:#202a3d; font-size:17px; letter-spacing:-.45px; }
+    .dashboard-section-heading p { margin:5px 0 0; color:#8791a3; font-size:10px; line-height:1.5; }
+    .section-kicker { color:#8b95a7; font-size:8px; font-weight:800; letter-spacing:1.35px; }
+    .section-heading-icon { display:grid; place-items:center; width:36px; height:36px; flex:0 0 36px; color:#6366f1; background:rgba(99,102,241,.08); border:1px solid rgba(99,102,241,.12); border-radius:10px; }
+    .compact-heading { margin-top:0; }
+    #dashboardOverview { scroll-margin-top:18px; }
+    .stats-grid { gap:13px; margin-bottom:0; }
+    .stat-card { min-height:100px; padding:16px 17px; }
+    .stat-card .label { font-size:9px; text-transform:uppercase; letter-spacing:.6px; }
+    .stat-card .value { font-size:27px; }
+    .card { border-radius:14px; }
+    .format-info { margin-top:0; }
+    .dashboard-section .toolbar { margin-top:0; }
+    .results-heading { margin-bottom:14px; }
+    #globalActionsSection { padding-bottom:2px; }
+    .global-actions-section .result-actions { margin-top:12px; }
+    .notice { margin-top:23px; }
+    .footer { padding:18px 0 6px; }
+    .dashboard-nav-link:focus-visible { outline:2px solid #a5b4fc; outline-offset:2px; }
+
+    @media (max-width: 1100px) {
+      :root { --sidebar-width: 220px; }
+      .app-container > header { padding:0 20px; }
+      .app-container > main { padding:22px 20px 25px; }
+      .topbar-caption { display:none; }
+      .topbar-divider { display:none; }
+    }
+    @media (max-width: 800px) {
+      body { height:auto; min-height:100vh; overflow:auto; }
+      .app-container { display:flex; flex-direction:column; height:auto; min-height:100vh; overflow:visible; }
+      .app-container > header { order:0; position:sticky; top:0; width:100%; height:auto; min-height:66px; padding:10px 16px; }
+      .app-container > aside { display:none; }
+      .app-container > main { order:1; height:auto; min-height:calc(100vh - 66px); overflow:visible; padding:19px 16px 26px; }
+      .topbar-meta { display:none; }
+      .dashboard-heading { align-items:flex-start; }
+      .dashboard-heading-chip { padding:8px 10px; font-size:9px; }
+      .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .dashboard-section { scroll-margin-top:82px; }
+    }
+    @media (max-width: 520px) {
+      .brand-icon { width:34px; height:34px; flex-basis:34px; }
+      .brand h1 { font-size:12px; }
+      .brand-subtitle { font-size:8px; }
+      .app-container > header { gap:8px; }
+      .app-container > header #processBtn { padding:9px 10px; font-size:10px; white-space:nowrap; }
+      .dashboard-heading { flex-direction:column; gap:12px; }
+      .dashboard-heading h2 { font-size:23px; }
+      .dashboard-heading-chip { align-self:flex-start; }
+      .dashboard-section-heading h2 { font-size:15px; }
+      .section-heading-icon { width:32px; height:32px; flex-basis:32px; }
+    }
+
+  
+
+    /* Información secundaria: accesible bajo demanda y con contraste reforzado */
+    .app-info-details {
+      margin-top: 20px;
+      color: #25324a;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid #d9e1ef;
+      border-radius: 13px;
+      box-shadow: 0 8px 24px rgba(31, 41, 55, .055);
+      overflow: hidden;
+    }
+    .app-info-details > summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      color: #3730a3;
+      font-size: .78rem;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .app-info-details > summary::-webkit-details-marker { display: none; }
+    .app-info-summary-icon {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      border-radius: 9px;
+    }
+    .app-info-chevron { margin-left: auto; color: #4f46e5; transition: transform .2s ease; }
+    .app-info-details[open] .app-info-chevron { transform: rotate(180deg); }
+    .app-info-details > summary:hover { background: #f3f5ff; }
+    .app-info-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0 14px 14px;
+    }
+    .app-info-item {
+      min-width: 0;
+      padding: 13px;
+      background: #f7f9ff;
+      border: 1px solid #e2e8f5;
+      border-radius: 10px;
+    }
+    .app-info-item h3 {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 8px;
+      color: #3730a3;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .app-info-item h3 i { color: #4f46e5; }
+    .app-info-item p,
+    .app-info-item li {
+      color: #344258;
+      font-size: .7rem;
+      line-height: 1.65;
+    }
+    .app-info-item p { margin: 0 0 7px; }
+    .app-info-item p:last-child { margin-bottom: 0; }
+    .app-info-item ul { margin: 0; padding-left: 18px; }
+    #configurationSection .sidebar-info {
+      color: #173b65 !important;
+      background: #eaf4ff !important;
+      border: 1px solid #b8d9ff !important;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+    #configurationSection .sidebar-info i { color: #1d4ed8 !important; }
+    #configurationSection .sidebar-info strong { color: #1e3a8a; }
+    #configurationSection .sidebar-info code {
+      color: #7c2d12;
+      background: #ffedd5;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .notice {
+      color: #24334b !important;
+      background: #eef5ff !important;
+      border-color: #b9d4fb !important;
+      font-size: .72rem;
+      line-height: 1.75;
+    }
+    .notice i { color: #1d4ed8 !important; }
+    .notice strong { color: #1e3a8a; }
+    .footer {
+      color: #43516a !important;
+      font-size: .68rem;
+      line-height: 1.8;
+    }
+    .footer span { color: #64748b !important; }
+    .footer i { color: #4f46e5 !important; }
+    @media (max-width: 680px) {
+      .app-info-content { grid-template-columns: minmax(0, 1fr); }
+      .app-info-details > summary { font-size: .75rem; }
+    }
+</style>
 </head>
 
 <body>
@@ -1650,6 +2331,11 @@
         </div>
       </div>
 
+      <div class="topbar-meta">
+        <span class="local-status"><span class="local-status-dot"></span> PROCESAMIENTO LOCAL</span>
+        <span class="topbar-divider"></span>
+        <span class="topbar-caption"><i class="fa-solid fa-shield-halved"></i> Sin validación remota</span>
+      </div>
       <button class="btn btn-primary" id="processBtn" type="button">
         <i class="fa-solid fa-wand-magic-sparkles"></i>
         Procesar lote
@@ -1660,74 +2346,58 @@
     <!-- SIDEBAR -->
     <aside>
 
-      <div class="sidebar-section">
-        <h3>
-          <i class="fa-solid fa-microchip"></i>
-          Procesamiento
-        </h3>
-
-        <p class="sidebar-description">
-          Normalización y adaptación local de enlaces IPTV directamente dentro del navegador.
-        </p>
-
-        <div class="sidebar-info">
-          <i class="fa-solid fa-shield-halved"></i>
-
-          <span>
-            El procesamiento de esta interfaz se realiza localmente.
-            No se validan credenciales ni se comprueba la disponibilidad de servidores.
-          </span>
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="sidebar-brand-copy">
+          <strong>IPTV Adapter</strong>
+          <span>WORKSPACE LOCAL</span>
         </div>
       </div>
 
+      <div class="sidebar-nav-label">ESPACIO DE TRABAJO</div>
+      <nav class="dashboard-nav" aria-label="Navegación del panel">
+        <a href="#dashboardOverview" class="dashboard-nav-link active" data-section="dashboardOverview">
+          <i class="fa-solid fa-house"></i><span>Resumen</span>
+        </a>
+        <a href="#inputSection" class="dashboard-nav-link" data-section="inputSection">
+          <i class="fa-solid fa-file-import"></i><span>Entrada de lote</span>
+        </a>
+        <a href="#formatsSection" class="dashboard-nav-link" data-section="formatsSection">
+          <i class="fa-solid fa-photo-film"></i><span>Formatos</span>
+        </a>
+        <a href="#configurationSection" class="dashboard-nav-link" data-section="configurationSection">
+          <i class="fa-solid fa-sliders"></i><span>Configuración</span>
+        </a>
+        <a href="#resultsSection" class="dashboard-nav-link" data-section="resultsSection">
+          <i class="fa-solid fa-table-list"></i><span>Resultados</span>
+        </a>
+        <a href="#smartersSection" class="dashboard-nav-link" data-section="smartersSection">
+          <i class="fa-solid fa-mobile-screen-button"></i><span>Conversor Smarters</span>
+        </a>
+        <a href="#globalActionsSection" class="dashboard-nav-link" data-section="globalActionsSection">
+          <i class="fa-solid fa-file-export"></i><span>Exportación</span>
+        </a>
+      </nav>
 
-      <div class="sidebar-section">
-        <h3 class="success">
-          <i class="fa-solid fa-code-branch"></i>
-          Generación
-        </h3>
-
-        <p class="sidebar-description">
-          Selecciona desde el panel principal si deseas generar TS,
-          HLS o ambas variantes.
-        </p>
-      </div>
-
-
-      <div class="sidebar-section">
-        <h3>
-          <i class="fa-solid fa-terminal"></i>
-          Formatos
-        </h3>
-
-        <p class="sidebar-description">
-          TS y HLS se generan como parámetros de salida en la URL resultante.
-        </p>
-      </div>
-
-
-      <div class="sidebar-section">
-        <h3>
-          <i class="fa-solid fa-code"></i>
-          Local Engine
-        </h3>
-
-        <p class="source-code">
-          Procesamiento completamente local.<br>
-          Sin API externa.<br>
-          Sin validación remota.<br>
-          Compatible con HTTP / HTTPS.
-        </p>
-      </div>
+      <div class="sidebar-divider"></div>
 
     </aside>
 
 
-    <!-- MAIN -->
-    <main>
+    <!-- MAIN: only this content pane scrolls on desktop -->
+    <main id="mainScrollArea">
+
+      <section class="dashboard-heading" aria-label="Resumen de la aplicación">
+        <div>
+          <div class="eyebrow"><i class="fa-solid fa-chart-line"></i> PANEL DE CONTROL</div>
+          <h2>Dashboard <span>de conversión</span></h2>
+          <p>Organiza, adapta y exporta tus lotes IPTV directamente desde este navegador.</p>
+        </div>
+        <div class="dashboard-heading-chip"><i class="fa-solid fa-lock"></i><span>100% local</span></div>
+      </section>
 
       <!-- STATS -->
-      <div class="stats-grid">
+      <div class="stats-grid" id="dashboardOverview" data-dashboard-section="dashboardOverview">
 
         <div class="stat-card">
           <span class="value" id="statDetected">0</span>
@@ -1763,6 +2433,11 @@
 
 
       <!-- INPUT -->
+      <section id="inputSection" class="dashboard-section" data-dashboard-section="inputSection">
+      <div class="dashboard-section-heading">
+        <div><span class="section-kicker">01 / ENTRADA</span><h2>Entrada de lote</h2><p>Pega el contenido que deseas procesar localmente.</p></div>
+        <span class="section-heading-icon"><i class="fa-solid fa-paste"></i></span>
+      </div>
       <div class="card">
 
         <div class="section-heading">
@@ -1819,7 +2494,14 @@ stickers y texto adicional."
       </div>
 
 
+      </section>
+
       <!-- FORMAT INFO -->
+      <section id="formatsSection" class="dashboard-section" data-dashboard-section="formatsSection">
+      <div class="dashboard-section-heading compact-heading">
+        <div><span class="section-kicker">02 / FORMATOS</span><h2>Formatos de salida</h2><p>Referencia rápida de los tipos de transmisión generados.</p></div>
+        <span class="section-heading-icon"><i class="fa-solid fa-photo-film"></i></span>
+      </div>
       <div class="format-info">
 
         <div class="format-card ts-card">
@@ -1875,7 +2557,14 @@ stickers y texto adicional."
       </div>
 
 
+      </section>
+
       <!-- CONFIGURATION -->
+      <section id="configurationSection" class="dashboard-section" data-dashboard-section="configurationSection">
+      <div class="dashboard-section-heading compact-heading">
+        <div><span class="section-kicker">03 / PREFERENCIAS</span><h2>Configuración</h2><p>Define cómo se generarán las variantes del lote.</p></div>
+        <span class="section-heading-icon"><i class="fa-solid fa-sliders"></i></span>
+      </div>
       <div class="card">
 
         <div class="section-heading">
@@ -1889,26 +2578,13 @@ stickers y texto adicional."
         <div class="options">
 
           <div class="field">
-            <label for="protocol">
-              <i class="fa-solid fa-globe"></i>
-              Protocolo
-            </label>
-
-            <select id="protocol">
-              <option value="http">HTTP</option>
-              <option value="https">HTTPS</option>
-            </select>
-          </div>
-
-
-          <div class="field">
             <label for="generation">
               <i class="fa-solid fa-code-branch"></i>
               Generación
             </label>
 
             <select id="generation">
-              <option value="both">TS + HLS</option>
+              <option value="both">TS + HLS — convertir siempre</option>
               <option value="ts">Solo TS</option>
               <option value="hls">Solo HLS</option>
             </select>
@@ -1916,8 +2592,22 @@ stickers y texto adicional."
 
         </div>
 
+        <div class="sidebar-info" style="margin-top: 12px;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>En modo <strong>TS + HLS</strong>, el valor original de <code>output=ts</code> o <code>output=hls</code> se ignora para generar ambas variantes de cada cuenta, de forma independiente y 100% local.</span>
+        </div>
+
       </div>
 
+
+      </section>
+
+      <!-- RESULTS -->
+      <section id="resultsSection" class="dashboard-section" data-dashboard-section="resultsSection">
+      <div class="dashboard-section-heading compact-heading results-heading">
+        <div><span class="section-kicker">04 / PROCESAMIENTO</span><h2>Resultados del lote</h2><p>Busca, filtra, selecciona y administra las salidas generadas.</p></div>
+        <span class="section-heading-icon"><i class="fa-solid fa-list-check"></i></span>
+      </div>
 
       <!-- FILTER -->
       <div class="toolbar">
@@ -1927,7 +2617,7 @@ stickers y texto adicional."
 
           <input
             id="search"
-            type="search"
+            type="text"
             autocomplete="off"
             placeholder="Buscar servidor, usuario o contraseña..."
             aria-label="Buscar resultados"
@@ -1955,13 +2645,25 @@ stickers y texto adicional."
         </select>
 
 
+        <!-- ESPACIADO: opción global para copias, TXT y visor -->
         <select
-          id="filterStatus"
-          aria-label="Filtrar por estado"
+          id="copySpacing"
+          aria-label="Espaciado de salida"
+          title="Espaciado entre grupos de servidor"
         >
-          <option value="all">Todos los estados</option>
-          <option value="converted">Convertidos</option>
-          <option value="kept">Ya convertidos</option>
+          <option value="single">Sin espacios</option>
+          <option value="double">Con espacios</option>
+          <option value="grouped">Agrupados</option>
+        </select>
+
+
+        <!-- PROTOCOLO: mismo formato que los demás selectores -->
+        <select
+          id="protocol"
+          aria-label="Protocolo HTTP o HTTPS"
+        >
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
         </select>
 
       </div>
@@ -1972,10 +2674,21 @@ stickers y texto adicional."
 
         <table>
 
+          <colgroup>
+            <col style="width:32px">
+            <col style="width:30px">
+            <col style="width:28%">
+            <col style="width:12%">
+            <col style="width:12%">
+            <col style="width:68px">
+            <col style="width:92px">
+            <col style="width:42px">
+          </colgroup>
+
           <thead>
             <tr>
 
-              <th style="width:35px">
+              <th style="width:32px">
                 <input
                   id="selectAll"
                   class="checkbox"
@@ -1989,7 +2702,6 @@ stickers y texto adicional."
               <th>USUARIO</th>
               <th>CONTRASEÑA</th>
               <th>FORMATO</th>
-              <th>ESTADO</th>
               <th>ACCIÓN</th>
 
             </tr>
@@ -2042,6 +2754,43 @@ stickers y texto adicional."
       </div>
 
 
+      </section>
+
+      <!-- SMARTERS CONVERTER: transforms existing results only -->
+      <section id="smartersSection" class="dashboard-section" data-dashboard-section="smartersSection">
+        <div class="dashboard-section-heading compact-heading">
+          <div><span class="section-kicker">05 / CONVERSIÓN EXTRA</span><h2>Conversor Smarters</h2><p>Transforma los resultados generados a bloques de texto compatibles con el formato de configuración tipo Smarters.</p></div>
+          <span class="section-heading-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+        </div>
+
+        <div class="card smarters-card">
+          <div class="smarters-settings">
+            <label for="smartersName">Nombre para las entradas</label>
+            <input id="smartersName" type="text" value="Conexión IPTV" maxlength="120" autocomplete="off">
+            <button class="btn btn-primary" id="convertSmartersBtn" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Convertir resultados</button>
+          </div>
+          <div class="smarters-summary" id="smartersSummary" role="status">La conversión utilizará los resultados actuales. Primero procesa un lote.</div>
+          <label class="smarters-output-label" for="smartersOutput">Vista previa del formato Smarters</label>
+          <textarea id="smartersOutput" class="smarters-output" readonly spellcheck="false" placeholder="Aquí aparecerán los bloques convertidos..." aria-label="Vista previa de resultados convertidos a Smarters"></textarea>
+          <div class="result-actions smarters-actions">
+            <button class="btn btn-success small" id="copySmartersBtn" type="button"><i class="fa-solid fa-copy"></i> Copiar resultado</button>
+            <button class="btn btn-warning small" id="downloadSmartersBtn" type="button"><i class="fa-solid fa-download"></i> Descargar TXT</button>
+          </div>
+          <p class="smarters-note"><i class="fa-solid fa-shield-halved"></i> Conversión local: no consulta ni contacta servidores. Se eliminan duplicados TS/HLS de la misma combinación servidor, usuario y contraseña.</p>
+        </div>
+      </section>
+
+      <!-- GLOBAL OPTIONS -->
+      <section id="globalActionsSection" class="dashboard-section global-actions-section" data-dashboard-section="globalActionsSection">
+      <div class="dashboard-section-heading compact-heading">
+        <div><span class="section-kicker">05 / SALIDA</span><h2>Exportación y acciones globales</h2><p>Guarda o copia los resultados sin abandonar el navegador.</p></div>
+        <span class="section-heading-icon"><i class="fa-solid fa-file-export"></i></span>
+      </div>
+      <div class="global-options-label">
+        <i class="fa-solid fa-globe"></i>
+        <span>OPCIONES GLOBALES</span>
+      </div>
+
       <!-- RESULT ACTIONS -->
       <div class="result-actions">
 
@@ -2084,6 +2833,8 @@ stickers y texto adicional."
       </div>
 
 
+      </section>
+
       <!-- NOTICE -->
       <div class="notice">
 
@@ -2099,6 +2850,39 @@ stickers y texto adicional."
 
       </div>
 
+
+      <!-- INFORMACIÓN DE LA APLICACIÓN: desplegable para mantener limpia la interfaz -->
+      <details class="app-info-details">
+        <summary>
+          <span class="app-info-summary-icon"><i class="fa-solid fa-circle-info"></i></span>
+          <span>Información de la aplicación</span>
+          <i class="fa-solid fa-chevron-down app-info-chevron"></i>
+        </summary>
+        <div class="app-info-content">
+          <section class="app-info-item">
+            <h3><i class="fa-solid fa-microchip"></i> Procesamiento</h3>
+            <p>Normalización y adaptación local de enlaces IPTV directamente dentro del navegador.</p>
+            <p>El procesamiento se realiza localmente. No se validan credenciales ni se comprueba la disponibilidad de servidores.</p>
+          </section>
+          <section class="app-info-item">
+            <h3><i class="fa-solid fa-code-branch"></i> Generación</h3>
+            <p>Selecciona desde el panel principal si deseas generar TS, HLS o ambas variantes.</p>
+          </section>
+          <section class="app-info-item">
+            <h3><i class="fa-solid fa-photo-film"></i> Formatos</h3>
+            <p>TS y HLS se generan como parámetros de salida en la URL resultante.</p>
+          </section>
+          <section class="app-info-item app-info-engine">
+            <h3><i class="fa-solid fa-terminal"></i> Motor local</h3>
+            <ul>
+              <li>Procesamiento completamente local.</li>
+              <li>Sin API externa.</li>
+              <li>Sin validación remota.</li>
+              <li>Compatible con HTTP / HTTPS.</li>
+            </ul>
+          </section>
+        </div>
+      </details>
 
       <!-- FOOTER -->
       <div class="footer">
@@ -2223,6 +3007,59 @@ stickers y texto adicional."
 
 
     /* =========================================================
+       INPUT CACHE
+    ========================================================= */
+
+    const INPUT_CACHE_KEY =
+      "iptv_adapter_conversion_input";
+
+
+    function saveInputCache() {
+      try {
+        if (input.value.trim()) {
+          localStorage.setItem(
+            INPUT_CACHE_KEY,
+            input.value
+          );
+        } else {
+          localStorage.removeItem(
+            INPUT_CACHE_KEY
+          );
+        }
+      } catch {
+        // Ignore localStorage errors.
+      }
+    }
+
+
+    function restoreInputCache() {
+      try {
+        const cached =
+          localStorage.getItem(
+            INPUT_CACHE_KEY
+          );
+
+        if (cached !== null) {
+          input.value = cached;
+        }
+      } catch {
+        // Ignore localStorage errors.
+      }
+    }
+
+
+    function clearInputCache() {
+      try {
+        localStorage.removeItem(
+          INPUT_CACHE_KEY
+        );
+      } catch {
+        // Ignore localStorage errors.
+      }
+    }
+
+
+    /* =========================================================
        DOM
     ========================================================= */
 
@@ -2235,7 +3072,10 @@ stickers y texto adicional."
     const search = $("search");
     const clearSearchBtn = $("clearSearchBtn");
     const filterFormat = $("filterFormat");
-    const filterStatus = $("filterStatus");
+    const copySpacing = $("copySpacing");
+    const smartersName = $("smartersName");
+    const smartersOutput = $("smartersOutput");
+    const smartersSummary = $("smartersSummary");
     const selectAll = $("selectAll");
     const txtModal = $("txtModal");
     const txtViewer = $("txtViewer");
@@ -2316,6 +3156,61 @@ stickers y texto adicional."
 
         if (!parsed.hostname) {
           return null;
+        }
+
+        /*
+         * PLAYER_API:
+         * Se normaliza a GET.PHP conservando solamente
+         * username y password.
+         *
+         * De esta manera:
+         *
+         * player_api.php?...&action=get_live_streams
+         * player_api.php?...&action=get_series_categories
+         * player_api.php?...&action=get_vod_categories
+         *
+         * representan la misma cuenta IPTV.
+         *
+         * El parámetro "action" no forma parte de la cuenta
+         * y no se conserva.
+         */
+        if (
+          parsed.pathname
+            .toLowerCase()
+            .replace(/\/+$/, "")
+            .endsWith("/player_api.php")
+        ) {
+          const username =
+            parsed.searchParams.get("username");
+
+          const password =
+            parsed.searchParams.get("password");
+
+          if (
+            username === null ||
+            password === null
+          ) {
+            return null;
+          }
+
+          const normalized =
+            new URL(
+              `${parsed.protocol}//${parsed.host}`
+            );
+
+          normalized.pathname = "/get.php";
+
+          normalized.searchParams.set(
+            "username",
+            username
+          );
+
+          normalized.searchParams.set(
+            "password",
+            password
+          );
+
+          return normalized.toString();
         }
 
         return parsed.toString();
@@ -2425,6 +3320,11 @@ stickers y texto adicional."
       input.value =
         result.join("\n");
 
+      /*
+       * Mantiene la versión limpia también en caché.
+       */
+      saveInputCache();
+
       return result;
     }
 
@@ -2458,7 +3358,9 @@ stickers y texto adicional."
 
         return {
           source,
-          host: url.host,
+          host: url.hostname.includes(":")
+            ? `[${url.hostname.replace(/^\[|\]$/g, "")}]${url.port ? `:${url.port}` : ":80"}`
+            : `${url.hostname}:${url.port || "80"}`,
           hostname: url.hostname,
           username,
           password,
@@ -2516,7 +3418,62 @@ stickers y texto adicional."
         format.toLowerCase()
       );
 
-      return url.toString();
+      const serialized = url.toString();
+
+      /*
+       * URL serialisation can hide the default :80 port.
+       * Restore it explicitly.
+       */
+      return serialized.replace(
+        /^https?:\/\/[^/]+/i,
+        `${selectedProtocol}://${data.host}`
+      );
+    }
+
+
+    /* =========================================================
+       SWITCH RECORD PROTOCOL
+    ========================================================= */
+
+    function setRecordProtocol(record, nextProtocol) {
+      if (!record || !record.url) {
+        return;
+      }
+
+      try {
+        const url = new URL(record.url);
+
+        const protocolName =
+          nextProtocol === "https"
+            ? "https:"
+            : "http:";
+
+        url.protocol = protocolName;
+
+        /*
+         * Keep the explicit port.
+         * If the source had no port, use :80.
+         */
+        if (!url.port) {
+          url.port = "80";
+        }
+
+        const explicitHost =
+          url.hostname.includes(":")
+            ? `[${url.hostname.replace(/^\[|\]$/g, "")}]${url.port ? `:${url.port}` : ":80"}`
+            : `${url.hostname}:${url.port || "80"}`;
+
+        record.url =
+          url.toString().replace(
+            /^https?:\/\/[^/]+/i,
+            `${nextProtocol}://${explicitHost}`
+          );
+
+        record.protocol = nextProtocol;
+
+      } catch {
+        // Ignore malformed record URLs.
+      }
     }
 
 
@@ -2548,6 +3505,18 @@ stickers y texto adicional."
 
       records = [];
 
+      /*
+       * Cada cuenta se procesa de forma independiente.
+       * El valor original de ?output= NO impide la conversión.
+       *
+       * Ejemplos:
+       *   output=ts  -> genera TS + HLS
+       *   output=hls -> genera TS + HLS
+       *   sin output -> genera TS + HLS
+       *
+       * La única excepción es cuando el usuario selecciona
+       * explícitamente "Solo TS" o "Solo HLS" en la configuración.
+       */
       const outputSeen = new Set();
       const formats = getFormats();
 
@@ -2561,49 +3530,12 @@ stickers y texto adicional."
           continue;
         }
 
-        const originalOutput =
-          String(
-            data.originalOutput || ""
-          ).toLowerCase();
-
-        if (
-          data.isGet &&
-          (
-            originalOutput === "ts" ||
-            originalOutput === "hls"
-          )
-        ) {
-
-          const keptFormat =
-            originalOutput.toUpperCase();
-
-          if (formats.includes(keptFormat)) {
-
-            const key =
-              source.toLowerCase();
-
-            if (!outputSeen.has(key)) {
-
-              outputSeen.add(key);
-
-              records.push({
-                id: nextId++,
-                source,
-                host: data.host,
-                username: data.username,
-                password: data.password,
-                format: keptFormat,
-                status: "kept",
-                url: source,
-                selected: false
-              });
-            }
-
-            continue;
-          }
-        }
-
-
+        /*
+         * IMPORTANTE:
+         * No conservamos solamente el formato original.
+         * Aunque la entrada ya tenga output=ts o output=hls,
+         * se generan las variantes solicitadas por la configuración.
+         */
         for (const format of formats) {
 
           const resultURL =
@@ -2615,6 +3547,10 @@ stickers y texto adicional."
           const key =
             resultURL.toLowerCase();
 
+          /*
+           * Evita duplicados cuando, por ejemplo, la misma cuenta
+           * aparece una vez con output=ts y otra con output=hls.
+           */
           if (outputSeen.has(key)) {
             duplicateCount++;
             continue;
@@ -2629,7 +3565,7 @@ stickers y texto adicional."
             username: data.username,
             password: data.password,
             format,
-            status: "converted",
+            protocol: protocol.value,
             url: resultURL,
             selected: false
           });
@@ -2672,12 +3608,45 @@ stickers y texto adicional."
 
       generateResults(cleaned);
 
+      smartersOutput.value = "";
+      smartersSummary.textContent = records.length
+        ? "Resultados actualizados. Pulsa «Convertir resultados» para generar la lista Smarters."
+        : "No se encontraron resultados convertibles en este lote.";
+
       updateStats(cleaned.length);
       renderTable();
 
       showToast(
         `${cleaned.length} URL(s) detectadas · ${records.length} resultado(s).`
       );
+    }
+
+
+    /* =========================================================
+       GROUP RECORDS BY HOST
+       Mantiene el orden del primer host encontrado y el orden
+       original de las cuentas dentro de cada host.
+    ========================================================= */
+
+    function groupRecordsByHost(list) {
+
+      const groups = new Map();
+
+      for (const record of list) {
+
+        const hostKey =
+          String(record.host || "")
+            .trim()
+            .toLowerCase();
+
+        if (!groups.has(hostKey)) {
+          groups.set(hostKey, []);
+        }
+
+        groups.get(hostKey).push(record);
+      }
+
+      return Array.from(groups.values()).flat();
     }
 
 
@@ -2695,17 +3664,13 @@ stickers y texto adicional."
       const format =
         filterFormat.value;
 
-      const status =
-        filterStatus.value;
-
-      return records.filter(record => {
+      const filtered = records.filter(record => {
 
         const searchable = [
           record.host,
           record.username,
           record.password,
           record.format,
-          record.status,
           record.url
         ]
           .join(" ")
@@ -2719,16 +3684,16 @@ stickers y texto adicional."
           format === "all" ||
           record.format === format;
 
-        const matchesStatus =
-          status === "all" ||
-          record.status === status;
-
         return (
           matchesSearch &&
-          matchesFormat &&
-          matchesStatus
+          matchesFormat
         );
       });
+
+      // La tabla siempre agrupa los resultados por servidor/host,
+      // independientemente del espaciado elegido para copiar o exportar.
+      // Se conserva el orden del primer host encontrado y el de sus cuentas.
+      return groupRecordsByHost(filtered);
     }
 
 
@@ -2740,7 +3705,7 @@ stickers y texto adicional."
 
       tableBody.innerHTML = `
         <tr>
-          <td colspan="8">
+          <td colspan="7">
             <div class="empty">
               <i class="fa-solid fa-table-list"></i>
               <div>${escapeHTML(message)}</div>
@@ -2772,24 +3737,22 @@ stickers y texto adicional."
 
       } else {
 
+        let previousHost = null;
+
         filtered.forEach(
           (record, index) => {
 
             const tr =
               document.createElement("tr");
 
-            const converted =
-              record.status === "converted";
+            const currentHost =
+              String(record.host || "").trim().toLowerCase();
 
-            const statusText =
-              converted
-                ? "Convertido"
-                : "Ya convertido";
+            if (previousHost !== null && currentHost !== previousHost) {
+              tr.classList.add("host-group-start");
+            }
 
-            const statusIcon =
-              converted
-                ? "fa-wand-magic-sparkles"
-                : "fa-circle-check";
+            previousHost = currentHost;
 
             tr.innerHTML = `
               <td>
@@ -2807,7 +3770,11 @@ stickers y texto adicional."
               </td>
 
               <td>
-                ${escapeHTML(record.host)}
+                <div class="server-cell">
+                  <span class="protocol-host">
+                    ${escapeHTML(record.url.split("/").slice(0, 3).join("/"))}
+                  </span>
+                </div>
               </td>
 
               <td>
@@ -2827,14 +3794,6 @@ stickers y texto adicional."
                   }"></i>
 
                   ${record.format}
-                </span>
-              </td>
-
-              <td>
-                <span class="badge ${record.status}">
-                  <i class="fa-solid ${statusIcon}"></i>
-
-                  ${statusText}
                 </span>
               </td>
 
@@ -3065,6 +4024,16 @@ stickers y texto adicional."
 
 
     /* =========================================================
+       INPUT CACHE
+    ========================================================= */
+
+    input.addEventListener(
+      "input",
+      saveInputCache
+    );
+
+
+    /* =========================================================
        COPY
     ========================================================= */
 
@@ -3159,19 +4128,146 @@ stickers y texto adicional."
 
 
     /* =========================================================
+       OUTPUT SPACING
+    ========================================================= */
+
+    function getCopySeparator() {
+      if (copySpacing.value === "double") {
+        return "\n\n";
+      }
+
+      // En "Agrupados" la separación entre hosts se maneja por bloques.
+      if (copySpacing.value === "grouped") {
+        return "\n\n";
+      }
+
+      return "\n";
+    }
+
+
+    /* =========================================================
+       OUTPUT TEXT
+       Siempre agrupa por host, sin importar el espaciado elegido.
+       "Sin espacios" mantiene una URL por línea; "Con espacios"
+       deja una línea en blanco entre URL; "Agrupados" deja una
+       línea en blanco únicamente entre hosts distintos.
+    ========================================================= */
+
+    function formatRecordsByHost(list) {
+
+      const grouped = groupRecordsByHost(list);
+
+      if (copySpacing.value === "grouped") {
+        const groups = [];
+        let currentHost = null;
+        let currentURLs = [];
+
+        for (const record of grouped) {
+          const host = String(record.host || "").trim().toLowerCase();
+
+          if (currentHost !== null && host !== currentHost) {
+            groups.push(currentURLs.join("\n"));
+            currentURLs = [];
+          }
+
+          currentHost = host;
+          currentURLs.push(record.url);
+        }
+
+        if (currentURLs.length) {
+          groups.push(currentURLs.join("\n"));
+        }
+
+        return groups.join("\n\n");
+      }
+
+      return grouped
+        .map(record => record.url)
+        .join(getCopySeparator());
+    }
+
+
+    /* =========================================================
+       SMARTERS CONVERTER
+       Transforma los resultados actuales, deduplicando las variantes TS/HLS.
+    ========================================================= */
+
+    function buildSmartersText() {
+      const displayName = smartersName.value.trim() || "Cualquiera (Android Impact)";
+      const hostGroups = new Map();
+      const seenAccounts = new Set();
+
+      for (const record of records) {
+        const host = String(record.host || "").trim();
+        const username = String(record.username || "").trim();
+        const password = String(record.password || "").trim();
+        if (!host || !username || !password) continue;
+
+        const hostKey = host.toLowerCase();
+        const accountKey = `${hostKey}\u0000${username}\u0000${password}`;
+        if (seenAccounts.has(accountKey)) continue;
+        seenAccounts.add(accountKey);
+
+        if (!hostGroups.has(hostKey)) hostGroups.set(hostKey, []);
+        hostGroups.get(hostKey).push(
+          `Nombre: ${displayName}\nServidor: ${host}\nUsuario: ${username}\nContraseña: ${password}`
+        );
+      }
+
+      return Array.from(hostGroups.values())
+        .map(group => group.join("\n\n"))
+        .join("\n\n\n");
+    }
+
+    function convertSmartersResults() {
+      if (!records.length) {
+        smartersOutput.value = "";
+        smartersSummary.textContent = "No hay resultados. Procesa un lote primero y vuelve a convertir.";
+        showToast("No hay resultados para convertir.", true);
+        return;
+      }
+
+      smartersOutput.value = buildSmartersText();
+      const count = (smartersOutput.value.match(/^Nombre:/gm) || []).length;
+      smartersSummary.textContent = `${count} cuenta(s) convertida(s) desde los resultados actuales. Las variantes TS/HLS duplicadas por cuenta se consolidan. Orden agrupado por host.`;
+      showToast(`${count} cuenta(s) convertida(s) al formato Smarters.`);
+    }
+
+    $("convertSmartersBtn").addEventListener("click", convertSmartersResults);
+    smartersName.addEventListener("input", () => {
+      if (smartersOutput.value.trim()) convertSmartersResults();
+    });
+
+    $("copySmartersBtn").addEventListener("click", async () => {
+      if (!smartersOutput.value.trim()) convertSmartersResults();
+      if (!smartersOutput.value.trim()) return;
+      const success = await copyText(smartersOutput.value);
+      showToast(success ? "Resultado Smarters copiado." : "No se pudo copiar el resultado Smarters.", !success);
+    });
+
+    $("downloadSmartersBtn").addEventListener("click", () => {
+      if (!smartersOutput.value.trim()) convertSmartersResults();
+      if (!smartersOutput.value.trim()) return;
+      const blob = new Blob([smartersOutput.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "iptv-smarters.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("TXT Smarters descargado.");
+    });
+
+    /* =========================================================
        SELECTED TEXT
     ========================================================= */
 
     function getSelectedText() {
 
-      return records
-        .filter(
-          record => record.selected
-        )
-        .map(
-          record => record.url
-        )
-        .join("\n");
+      const selected = records.filter(record => record.selected);
+      return formatRecordsByHost(selected);
     }
 
 
@@ -3180,12 +4276,7 @@ stickers y texto adicional."
     ========================================================= */
 
     function getAllText() {
-
-      return records
-        .map(
-          record => record.url
-        )
-        .join("\n");
+      return formatRecordsByHost(records);
     }
 
 
@@ -3391,6 +4482,15 @@ stickers y texto adicional."
       );
 
 
+    copySpacing.addEventListener("change", () => {
+      if (txtModal.classList.contains("show")) {
+        txtViewer.textContent =
+          getAllText() ||
+          "No hay resultados.";
+      }
+    });
+
+
     /* =========================================================
        DOWNLOAD TXT
     ========================================================= */
@@ -3476,6 +4576,8 @@ stickers y texto adicional."
       duplicateCount = 0;
 
       nextId = 1;
+      if (typeof smartersOutput !== "undefined") smartersOutput.value = "";
+      if (typeof smartersSummary !== "undefined") smartersSummary.textContent = "No hay resultados. Procesa un lote primero y vuelve a convertir.";
 
       updateStats(0);
       renderTable();
@@ -3529,10 +4631,16 @@ stickers y texto adicional."
         () => {
 
           input.value = "";
+
+          /*
+           * El botón Limpiar también borra la caché.
+           */
+          clearInputCache();
+
           search.value = "";
 
           filterFormat.value = "all";
-          filterStatus.value = "all";
+          protocol.value = "http";
 
           updateSearchClearButton();
 
@@ -3583,9 +4691,25 @@ stickers y texto adicional."
     );
 
 
-    filterStatus.addEventListener(
+    protocol.addEventListener(
       "change",
-      renderTable
+      () => {
+
+        records.forEach(record => {
+          setRecordProtocol(
+            record,
+            protocol.value
+          );
+        });
+
+        renderTable();
+
+        if (records.length) {
+          showToast(
+            `Protocolo global aplicado: ${protocol.value.toUpperCase()}.`
+          );
+        }
+      }
     );
 
 
@@ -3621,6 +4745,12 @@ stickers y texto adicional."
        INITIALIZE
     ========================================================= */
 
+    /*
+     * Restaurar el lote antes de renderizar la interfaz.
+     * El contenido permanece después de F5/recarga.
+     */
+    restoreInputCache();
+
     updateStats(0);
 
     renderTable();
@@ -3638,7 +4768,39 @@ stickers y texto adicional."
     console.log(
       "IPTV Adapter Conversion | Local Processing"
     );
-  </script>
+  
+
+    // Dashboard navigation: keep the active sidebar item aligned with the visible section.
+    (() => {
+      const navLinks = Array.from(document.querySelectorAll('.dashboard-nav-link'));
+      const sections = navLinks
+        .map(link => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      function setActiveSection(id) {
+        navLinks.forEach(link => {
+          const active = link.dataset.section === id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => setActiveSection(link.dataset.section));
+      });
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActiveSection(visible.target.id);
+        }, { root: document.getElementById('mainScrollArea'), rootMargin: '-8% 0px -68% 0px', threshold: [0, .1, .25, .5] });
+        sections.forEach(section => observer.observe(section));
+      }
+    })();
+</script>
 
 </body>
 </html>
