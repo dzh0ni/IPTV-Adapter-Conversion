@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/dzh0ni/IPTV-Adapter-Conversion/refs/heads/master/Imagenes/IPTV-Adapter-Conversion.png)
+![logo](https://raw.githubusercontent.com/dzh0ni/IPTV-Adapter-Conversion/refs/heads/main/Imagenes/IPTV-Adapter-Conversion.png)
 
 # IPTV Adapter Conversion
 
@@ -617,38 +617,6 @@ URL.createObjectURL
 
 ---
 
- ## 📝 Licencia
-
- Este proyecto se distribuye bajo la licencia MIT.
-
- Consulta el archivo:
-
-```
-LICENSE
-```
-
- para conocer los términos completos de uso, modificación y distribución.
-
----
-
- ## Contacto
-
-Lead Developer: dZh0ni — Telegram: [@dzh0ni_Dev](https://t.me/dzh0ni_Dev/)
-
- Proyecto:
-
-```
-IPTV Adapter Conversion
-```
-
- Motor:
-
-```
-Local Processing Engine
-```
-
----
-
  ## ⭐ Contribuciones
 
  Las mejoras y correcciones son bienvenidas.
@@ -671,3 +639,21 @@ Local Processing Engine
 
  El objetivo es mantener una herramienta pequeña, portable y fácil de revisar, donde la transformación de los datos ocurra directamente en el navegador.
  
+ ## :star2: Contribuciones
+
+Las contribuciones son bienvenidas. Si tienes ideas para mejorar este repositorio o encuentras algún problema, siéntete libre de abrir un pull request o issue.
+Al enviar una contribución aceptas que se publique bajo la licencia de este repositorio.
+
+:scroll: Licencia
+
+Este repositorio (el código, la estructura y los textos) se publica bajo la licencia incluida en el archivo LICENSE.
+
+Las listas y enlaces de terceros pertenecen a sus respectivos autores y se rigen por las licencias de sus proyectos originales, no por la de este repositorio.
+
+## :email: Contacto
+
+- :busts_in_silhouette: **dZh0ni:** [Telegram](https://t.me/dZh0ni_Dev) — Mantenedor del repositorio
+
+<p align="right">
+  <img src="https://img.shields.io/badge/Developer%20by-dZh0ni-blue?style=flat-square" alt="NG">
+</p>
