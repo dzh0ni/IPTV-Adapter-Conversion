@@ -41,7 +41,17 @@ git clone https://github.com/dzh0ni/IPTV-Adapter-Conversion.git
 cd IPTV-Adapter-Conversion
 ```
 
-4. Abre IPTV_Adapter_Conversion.html en tu navegador
+Luego abre `IPTV_Adapter_Conversion.html` en tu navegador. ✅
+
+---
+
+### 📦 Descarga el ZIP
+
+1. Ve al repositorio: [github.com/dzh0ni/IPTV-Adapter-Conversion](https://github.com/dzh0ni/IPTV-Adapter-Conversion)
+2. Clic en **`< > Code`** → **`Download ZIP`**.
+3. Descomprime y abre `IPTV_Adapter_Conversion.html`.
+
+> 🔗 **Enlace directo:** `https://github.com/dzh0ni/IPTV-Adapter-Conversion/archive/refs/heads/main.zip`
 
 ---
 
