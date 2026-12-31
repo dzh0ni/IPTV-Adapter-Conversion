@@ -39,7 +39,10 @@ Herramienta web de una sola página (HTML/CSS/JS, sin dependencias) para **conve
 ```bash
 git clone https://github.com/dzh0ni/IPTV-Adapter-Conversion.git
 cd IPTV-Adapter-Conversion
-# Abre IPTV_Adapter_Conversion.html en tu navegador
+```
+
+4. Abre IPTV_Adapter_Conversion.html en tu navegador
+
 ---
 
 ## 🧭 Estructura del proyecto
