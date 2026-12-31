@@ -47,10 +47,12 @@ cd IPTV-Adapter-Conversion
 
 ## 🧭 Estructura del proyecto
 
+```text
 IPTV-Adapter-Conversion/
 ├── IPTV_Adapter_Conversion.html      # Aplicación completa (HTML + CSS + JS)
 ├── LICENSE
 └── README.md
+```
 
 
 > Todo el código vive en un único archivo para facilitar su despliegue en cualquier hosting estático (Netlify, Vercel, servidor propio, etc.).
