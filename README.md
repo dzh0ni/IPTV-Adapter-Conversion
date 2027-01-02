@@ -59,6 +59,9 @@ Luego abre `IPTV_Adapter_Conversion.html` en tu navegador. ✅
 
 ```text
 IPTV-Adapter-Conversion/
+├── Imagenes/
+│   ├── 1071164.png                   # Logo / banner del index.html 
+│   └── IPTV-Adapter-Conversion.png   # Logo / banner del proyecto1071164.png
 ├── IPTV_Adapter_Conversion.html      # Aplicación completa (HTML + CSS + JS)
 ├── LICENSE         # Licencia del proyecto
 └── README.md       # Documentación del proyecto
